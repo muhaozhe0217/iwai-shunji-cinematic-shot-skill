@@ -1,184 +1,93 @@
-# 岩井俊二电影美学 Skill · Iwai Shunji Aesthetic
+# 岩井俊二电影感镜头 Skill · Iwai Shunji Cinematic Shot Skill
 
-> 把「岩井俊二怎么拍人」拆成 AI 能执行的具体规则：低饱和青蓝、侧逆光轮廓、自然抓拍、人物主体优先。
->
-> **一张人物图 + 一张场景图 + 一句你自己的话**，就能稳定出片。
+把「岩井俊二怎么拍人」拆成 AI 能执行的规则。
+**一张人物图 + 一张场景图 + 一句你自己的话**，就能稳定出片。
 
-`v1.2` · `SKILL.md` 格式 · 适配 Claude Code / WorkBuddy / 任意支持 Skill 的 Agent · 简体中文
+Executable rules for how Shunji Iwai shoots people.
+**One portrait + one scene photo + one line from you** — and it holds up.
 
-**关键词**：岩井俊二 ｜ 岩井美学 ｜ 电影感镜头 ｜ 日系青春电影 ｜ 逆光人像 ｜ 低饱和青蓝 ｜ 胶片颗粒 ｜ 角色一致性 ｜ AI 生图提示词 ｜ cinematic shot ｜ Iwai Shunji aesthetic
+`v1.2` · `SKILL.md` · Claude Code / WorkBuddy / any SKILL-capable agent · 中文 / English
+
+**关键词 Keywords**：岩井俊二 ｜ 岩井美学 ｜ 电影感镜头 ｜ 日系青春 ｜ 逆光人像 ｜ 低饱和青蓝 ｜ 胶片颗粒 ｜ 角色一致性 ｜ AI 生图提示词 ｜ cinematic shot ｜ iwai shunji aesthetic
 
 ---
 
-## 效果展示
+## 效果 / Showcase
 
-下面两张是**同一人物参考图 + 两个不同场景参考图**生成的。人物是同一个人，衣服是同一种逻辑，但时间、光线、机位、动作全部不一样 —— 这正是这个 Skill 想解决的问题：**角色不飘、画面不假、每张都不像复制粘贴**。
-
-| 傍晚 · 海边铁路 · 侧逆光回望 | 正午 · 跨海大桥 · 迎风直视 |
+| 傍晚 · 海边铁路 · 侧逆光回望<br>Dusk · seaside railway · backlit glance | 正午 · 跨海大桥 · 迎风<br>Noon · sea bridge · headwind |
 |---|---|
 | <img src="examples/01-seaside-railway-sunset.jpg" width="100%"> | <img src="examples/02-seaside-railway-noon.jpg" width="100%"> |
-| 琥珀金侧逆光、发丝亮边、脸部仍可读；列车与海岸退为背景 | 干净青蓝高光、白衬衫吃环境色、发丝被风带起；背景只有一个桥和一个车头 |
 
-两张图的共同点，就是这套规则的落点：
+同一人物、两个场景：角色不飘，光线不假，每张都不像复制粘贴。
+Same person, two scenes — consistent character, believable light, no copy-paste look.
 
-- 第一眼看到的是**人**，不是风景；
-- 人物正在做一件**有原因的小事**（回头 / 迎风），不是摆一个好看的姿势；
-- 逆光**不是剪影**，脸和动作始终可读；
-- 背景元素**只留 2–3 个**，其余全被虚化、压暗或裁掉。
-
-> 以上均为 AI 生成示意图，用于展示风格与工作流，不涉及任何具体影片的剧照、角色或镜头复刻。
+> AI 生成示意图，用于展示风格与工作流，不涉及任何具体影片的剧照、角色或镜头复刻。
+> AI-generated, illustrating style and workflow only — no specific still, character or shot is replicated.
 
 ---
 
-## 为什么需要一个 Skill，而不是一句提示词
+## 三步 / Three steps
 
-直接写「岩井俊二风格、日系、胶片感、逆光、唯美」通常得到的是：过曝、青橙滤镜、假金边、塑料皮肤、人物缩成风景里的小点。
-
-因为「风格」不是一个形容词，是一组**约束**。这个 Skill 把它们写死成可检查的规则：
-
-| 常见翻车 | 本 Skill 的规则 |
+| 步骤 Step | 做什么 What |
 |---|---|
-| 人物太小，像空镜 | 人物主体优先：缩略图状态下第一眼必须看到人 |
-| 逆光变剪影 | 侧逆光必须有方向，脸部要有环境反射补光 |
-| 姿势僵硬、正对镜头微笑 | 先设计「动作事件」，再决定镜头怎么抓 |
-| 背景全塞进画面 | 参考场景只提取 2–4 个最有叙事价值的元素 |
-| 塑料皮肤、玻璃眼 | 保留皮肤纹理、碎发、衣物褶皱与轻微不对称 |
-| 每张图像同一次拍摄 | 人物身份一致，但动作 / 机位 / 光位必须变 |
-
----
-
-## 快速开始
-
-### 第 1 步 · 安装
-
-把整个文件夹放进你的 Skill 目录即可：
-
-```
-~/.claude/skills/iwai-shunji-cinematic-shot-skill/      # Claude Code
-~/.workbuddy/skills/iwai-shunji-cinematic-shot-skill/   # WorkBuddy
-```
-
-或者直接把 `SKILL.md` 的内容贴进你的 Agent 系统提示词里，一样能用 —— 它本身就是一份完整的方法论文档。
-
-### 第 2 步 · 准备三样东西
-
-这是全部输入，缺一不可，但也**不需要更多**：
-
-| 输入 | 作用 | 给什么 | 别给什么 |
-|---|---|---|---|
-| **① 人物图** | 锁定身份、发型、服装、年龄感 | 一张清晰正面或四分之三侧的人像 | 不用给多张不同角度（会增加冲突），也不用给棚拍硬光照 |
-| **② 场景图** | 提取氛围、时间、天气、色彩、地标 | 一张你喜欢的空景、街景、海边、教室 | 不用给一张已经有人物的图，那会让人物被复刻 |
-| **③ 你自己的话** | 决定这一张**发生什么** | 一句话：谁、在哪、正在做什么、什么时间 | 不用写形容词堆栈，不用写镜头参数（Skill 会补） |
-
-### 第 3 步 · 说话
-
-配上图，然后用人话讲你要的画面。**说得越像「一件正在发生的事」，出片越稳。**
+| **1 装 / Install** | 文件夹放进 `~/.claude/skills/iwai-shunji-cinematic-shot-skill/`（Claude Code）或 `~/.workbuddy/skills/…`（WorkBuddy）。也可直接把 `SKILL.md` 贴进系统提示词。<br>Drop the folder into your skills directory, or paste `SKILL.md` into your system prompt. |
+| **2 给 / Input** | **人物图**锁身份、发型、服装；**场景图**只取氛围、时间、色彩、一两个地标；**一句话**决定这一张发生什么。<br>Portrait locks identity · scene sets mood, time, palette, a landmark or two · your line decides what happens. |
+| **3 说 / Say** | 用人话讲一件正在发生的事，越具体越稳。<br>Describe something happening — not adjectives. |
 
 ```
 【人物图】+【场景图】
 
-她刚下电车，听见有人在身后叫她，
-回头的一瞬间，手还扶在肩带上。
-傍晚，侧逆光。
+她刚下电车，听见身后有人叫她，
+回头的一瞬间，手还扶在肩带上。傍晚，侧逆光。
 ```
 
-就这样。不用写「电影感」「唯美」「8K」，Skill 会自己补齐光线、机位、色彩、颗粒和排除项。
+不用写「电影感」「唯美」「8K」—— Skill 会自己补齐光线、机位、色彩、颗粒和排除项。
+Skip "cinematic", "dreamy", "8K" — the skill fills in light, lens, palette, grain and negatives.
+完整填空模板见 [`prompts/prompt-template.md`](prompts/prompt-template.md)。
 
 ---
 
-## 完整示例（可直接照抄）
+## 它解决什么 / What it fixes
 
-**输入**
-
-- 人物图：一张双马尾少女的水手服正面照
-- 场景图：一张海边铁路 + 绿色电车的空镜
-- 提示词：
-
-```
-她沿着海边铁路往前走，列车刚从身后驶过，
-她侧过身回头看了一眼海面，一只手抓着背包肩带，
-另一只手自然垂着。傍晚五点，太阳在她侧后方，
-发丝和肩线有亮边，脸还能看清。远处是桥和水面的反光。
-16:9，带一点手持跟拍的轻微晃动。
-```
-
-**Skill 会自动补全的东西**（你不用写）
-
-- 色彩：高光偏青蓝、暗部抬黑不死黑、肤色暖橙低饱和、绿色压成橄榄绿
-- 光线：侧逆光角度、发丝/肩线亮边位置、脸部反射补光来源
-- 镜头：焦段与透视、景深、人物在画面的比例（55%–75%）
-- 动作：重心落在哪只脚、肩胯转向、头发与衣物的惯性
-- 排除项：只列这一张最容易翻车的 2–3 条，不堆负面词
-
-**产出**：见上方效果展示第一张。
-
----
-
-## 目录结构
-
-```
-.
-├── SKILL.md                              主指令：风格总则、优先级、提示词工作流、质量复核
-├── CHANGELOG.md                          版本记录
-├── references/
-│   ├── character-realism-and-subject.md  人物真实感、动作因果链、主体比例 ⭐ 最常读
-│   ├── prompt-debugging.md               有效/无效写法对照、提示词骨架、故障定位表 ⭐
-│   ├── color-grading.md                  分区调色：高光/暗部/肤色/绿/红
-│   ├── composition-and-camera.md          机位、景别、构图、手持感
-│   ├── scene-recipes.md                  海边、雪原、教室、天台等场景配方
-│   └── training-samples.md               7 组叙事式提示词样本（怎么写，不是抄什么）
-├── prompts/
-│   └── prompt-template.md                填空式提示词模板
-└── examples/                             生成效果示例图
-```
-
----
-
-## 内置的五种基调
-
-不确定要哪种，就说场景，Skill 会自己选；想指定就直接说字母。
-
-| | 基调 | 色调 | 光线 | 情绪 |
-|---|---|---|---|---|
-| **A** | 冷梦核（莉莉周系） | 青蓝带紫，高光爆开 | 逆光、烟雾、傍晚低角度 | 孤独、不安、残酷青春 |
-| **B** | 柔光高调（情书 / 四月物语系） | 白、淡青、浅粉 | 窗光、雪地反光、阴天漫射 | 怀念、清澈、轻微的甜 |
-| **C** | 夏日海边 | 干净青蓝 + 一点红 | 正午到午后自然光 | 清澈、等待、轻微离别 |
-| **D** | 冬日雪原 | 近白高光，蓝灰阴影 | 柔和阴天、低角度冬日光 | 冷、安静、悬而未决 |
-| **E** | 暖金傍晚 | 琥珀金高光，深红墨绿暗部 | 傍晚侧逆光 | 温暖里的疏离 |
-
----
-
-## 常用追加指令
-
-生成后不满意，不用重写整段提示词，直接说问题：
-
-| 你说 | Skill 会做什么 |
+| 常见翻车 / Common failure | 规则 / Rule |
 |---|---|
-| 「氛围好，但人不像真人」 | 保留光线色彩场景，只重做动作、姿态、表情 |
-| 「特写好，全景僵硬」 | 不放大特写构图，重新设计全身动作与环境行为 |
-| 「人不明显」 | 提高主体比例，减少背景元素，加强主体清晰度 |
-| 「光太假 / 像抠图」 | 统一光源方向，去掉无来源的金边与光晕 |
-| 「换个人物」 | 以最新人物图为准，其余约束不变 |
-| 「环境主导，人小一点」 | 切换为环境叙事构图（仅在你明确要求时） |
+| 人物太小，像空镜 / Subject shrinks into a dot | 人物主体优先，缩略图第一眼必须看到人 / Subject first — visible even as a thumbnail |
+| 逆光变剪影 / Backlight turns into silhouette | 侧逆光必须有方向，脸部有环境反射补光 / Directional rim light, face still readable |
+| 姿势僵硬、正脸微笑 / Stiff pose, default smile | 先设动作事件，再决定镜头怎么抓 / Design an action event, then the camera |
+| 背景全塞进画面 / Everything crammed in | 只留 2–4 个有叙事价值的元素 / Keep 2–4 narratively useful elements |
+| 塑料皮肤、玻璃眼 / Plastic skin, glassy eyes | 保留皮肤纹理、碎发、衣物褶皱 / Keep skin texture, flyaway hair, wrinkles |
+| 每张像同一次拍摄 / Same shoot every time | 身份一致，但动作、机位、光位必变 / Same identity, new action and angle |
 
 ---
 
-## 它也适用于
+## 目录 / Structure
 
-- **调色**：按高光/暗部/肤色/绿色分区给方向，参数只是起点
-- **分镜与拍摄方案**：动作过程、机位、景别、光源方向逐条写清
-- **海报 / 网页 / PPT 视觉**：低饱和青蓝 + 灰紫 + 暖肤橙 + 一点草绿或红，大面积留白
-- **文字与旁白**：克制、具体的细节多于抒情
-- **分析一张图**：按色彩分区、光线、机位景别、构图、人物状态、情绪六项拆解
+```
+SKILL.md                              主指令 / main rules
+references/
+  character-realism-and-subject.md    人物真实感与动作 ⭐
+  prompt-debugging.md                 有效/无效写法对照、故障定位 ⭐
+  color-grading.md                    色彩分区 / color grading
+  composition-and-camera.md           机位与构图 / camera
+  scene-recipes.md                    场景配方 / scene recipes
+  training-samples.md                 7 组提示词样本 / prompt samples
+prompts/prompt-template.md            填空模板 / fill-in template
+examples/                             示例图 / showcase images
+```
+
+⭐ 先读这两个，其余按需查。/ Start with the two starred files.
 
 ---
 
-## 说明
+## 说明 / Notes
 
-- 本 Skill 描述的是**可观察的风格规律**，用于原创创作与学习，不复刻具体影片的剧照、角色或镜头。
-- 「人物主体优先」是本版本默认的工作偏好；需要环境叙事时明确说一句即可覆盖。
-- 生成结果受具体模型影响，Skill 提供的是稳定下界，不是上限。
+- 描述可观察的风格规律，用于原创创作，不复刻具体剧照、角色或镜头。
+  Describes observable style patterns for original work; no specific still, character or shot is replicated.
+- 默认人物主体优先；需要环境叙事时明确说一句即可覆盖。
+  Subject-first is the default; say so explicitly to switch to environment-led framing.
+- 内置五种基调：A 冷梦核 / B 柔光高调 / C 夏日海边 / D 冬日雪原 / E 暖金傍晚，详见 `SKILL.md`。
+  Five built-in moods (A–E), see `SKILL.md`.
+- 也适用于调色、分镜、海报网页视觉，以及分析一张已有照片。
+  Also works for grading, storyboards, poster/web visuals, and analyzing an existing photo.
 
-## 版本
-
-当前 `v1.2`（2026-11-29）：人物主体与自然动态增强版。详见 [CHANGELOG.md](CHANGELOG.md)。
+版本 Version `v1.2` — 见 [CHANGELOG.md](CHANGELOG.md)
