@@ -4,7 +4,7 @@ Executable rules for how Shunji Iwai shoots people. **One portrait + one scene p
 
 `v1.2` · `SKILL.md` format · works with Claude Code / WorkBuddy
 
-> 中文版 → [README.md](README.md)
+> Chinese version → [README.md](README.md)
 
 ---
 
