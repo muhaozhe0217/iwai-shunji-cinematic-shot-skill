@@ -2,7 +2,7 @@
 
 `v1.2` · `SKILL.md` · Claude Code / WorkBuddy / any SKILL-capable agent
 
-**中文** ｜ [English](#english)
+[中文](#中文) ｜ [English](#english)
 
 ---
 
