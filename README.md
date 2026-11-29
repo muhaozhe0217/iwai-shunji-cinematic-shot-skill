@@ -1,14 +1,16 @@
-# 岩井俊二电影感镜头 Skill
-
-把「岩井俊二怎么拍人」拆成 AI 能执行的规则。**一张人物图 + 一张场景图 + 一句你自己的话**，就能稳定出片。
+# 岩井俊二电影感镜头 Skill · Iwai Shunji Cinematic Shot Skill
 
 `v1.2` · `SKILL.md` 格式 · 适配 Claude Code / WorkBuddy
 
-> English version → [README.en.md](README.en.md)
+[中文](#中文) ｜ [English](#english)
 
 ---
 
-## 效果
+## 中文
+
+把「岩井俊二怎么拍人」拆成 AI 能执行的规则。**一张人物图 + 一张场景图 + 一句你自己的话**，就能稳定出片。
+
+### 效果
 
 | 傍晚 · 海边铁路 · 侧逆光回望 | 正午 · 跨海大桥 · 迎风 |
 |---|---|
@@ -18,9 +20,7 @@
 
 > 以上为 AI 生成示意图，用于展示风格与工作流，不涉及任何具体影片的剧照、角色或镜头复刻。
 
----
-
-## 三步
+### 三步
 
 **一、装**
 
@@ -45,9 +45,7 @@
 
 不用写「电影感」「唯美」「8K」—— Skill 会自己补齐光线、机位、色彩、颗粒和排除项。更精细的填空模板见 [`prompts/prompt-template.md`](prompts/prompt-template.md)。
 
----
-
-## 它解决什么
+### 它解决什么
 
 | 常见翻车 | 这个 Skill 的规则 |
 |---|---|
@@ -58,9 +56,7 @@
 | 塑料皮肤、玻璃眼 | 保留皮肤纹理、碎发、衣物褶皱 |
 | 每张像同一次拍摄 | 身份一致，但动作、机位、光位必须变 |
 
----
-
-## 文件结构
+### 文件结构
 
 ```
 SKILL.md                              主指令：风格总则、优先级、提示词工作流、质量复核
@@ -76,9 +72,7 @@ prompts/
 examples/                             生成效果示例图
 ```
 
----
-
-## 说明
+### 说明
 
 - 本 Skill 描述的是可观察的风格规律，用于原创创作与学习，不复刻具体影片的剧照、角色或镜头。
 - 默认「人物主体优先」；需要环境叙事时，明确说一句即可覆盖。
@@ -87,3 +81,81 @@ examples/                             生成效果示例图
 - 生成结果受具体模型影响，Skill 提供的是稳定下界，不是上限。
 
 版本 `v1.2`，更新记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+---
+
+## English
+
+Executable rules for how Shunji Iwai shoots people. **One portrait + one scene photo + one line from you** — and it holds up.
+
+### Showcase
+
+| Dusk · seaside railway · backlit glance | Noon · sea bridge · headwind |
+|---|---|
+| <img src="examples/01-seaside-railway-sunset.jpg" width="100%"> | <img src="examples/02-seaside-railway-noon.jpg" width="100%"> |
+
+Same person, two scenes — consistent character, believable light, no copy-paste look.
+
+> AI-generated, illustrating style and workflow only. No specific still, character or shot is replicated.
+
+### Three steps
+
+**1. Install**
+
+Drop the folder into `~/.claude/skills/iwai-shunji-cinematic-shot-skill/` (Claude Code) or `~/.workbuddy/skills/` (WorkBuddy). Pasting the contents of `SKILL.md` into your system prompt works just as well.
+
+**2. Input**
+
+- **Portrait** — locks identity, hair, wardrobe, apparent age. One clean front or three-quarter view is enough; extra angles only create conflicts.
+- **Scene** — supplies mood, time of day, palette and a landmark or two. Do not hand it an image that already has a person in it, or that person gets copied.
+- **Your line** — decides what happens in this frame. Who, where, doing what, at what hour.
+
+**3. Say it**
+
+Describe something happening, not adjectives. The more concrete, the steadier the result:
+
+```
+[portrait] + [scene]
+
+She has just stepped off the tram and hears someone call her name.
+She turns, one hand still on the strap. Dusk, side backlight.
+```
+
+Skip "cinematic", "dreamy", "8K" — the skill supplies light, lens, palette, grain and negatives on its own. For finer control there is a fill-in template in [`prompts/prompt-template.md`](prompts/prompt-template.md).
+
+### What it fixes
+
+| Common failure | The rule that fixes it |
+|---|---|
+| Subject shrinks into a dot | Subject first — visible even as a thumbnail |
+| Backlight turns into a silhouette | Directional rim light, face still readable |
+| Stiff pose, default smile | Design an action event, then the camera |
+| Everything crammed into frame | Keep 2–4 narratively useful elements |
+| Plastic skin, glassy eyes | Keep skin texture, flyaway hair, clothing wrinkles |
+| Every image looks like the same shoot | Same identity, but action, angle and light must change |
+
+### Files
+
+```
+SKILL.md                              main rules: style, priorities, prompt workflow, QC
+references/
+  character-realism-and-subject.md    character realism, action causality, subject scale  ⭐ start here
+  prompt-debugging.md                 good vs. bad phrasing, failure lookup table          ⭐ start here
+  color-grading.md                    split-tone grading: highlights, shadows, skin, green, red
+  composition-and-camera.md           camera position, shot size, framing, handheld feel
+  scene-recipes.md                    seaside, snowfield, classroom, rooftop and more
+  training-samples.md                 7 narrative-style prompt samples
+prompts/
+  prompt-template.md                  fill-in prompt template
+examples/                             generated showcase images
+```
+
+### Notes
+
+- Describes observable style patterns for original work and study. No specific film still, character or shot is replicated.
+- "Subject first" is the default; say so explicitly to switch to environment-led framing.
+- Five built-in moods: A cold dreamcore · B soft high-key · C summer seaside · D winter snowfield · E warm golden dusk. See `SKILL.md`.
+- Also useful for color grading, storyboards, poster and web visuals, and analyzing an existing photograph.
+- Output depends on the model you use. The skill sets a reliable floor, not a ceiling.
+
+Version `v1.2` — see [CHANGELOG.md](CHANGELOG.md).
