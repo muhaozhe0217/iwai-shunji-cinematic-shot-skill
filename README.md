@@ -6,6 +6,8 @@
 
 `v1.2` · `SKILL.md` 格式 · 适配 Claude Code / WorkBuddy / 任意支持 Skill 的 Agent · 简体中文
 
+**关键词**：岩井俊二 ｜ 岩井美学 ｜ 电影感镜头 ｜ 日系青春电影 ｜ 逆光人像 ｜ 低饱和青蓝 ｜ 胶片颗粒 ｜ 角色一致性 ｜ AI 生图提示词 ｜ cinematic shot ｜ Iwai Shunji aesthetic
+
 ---
 
 ## 效果展示
@@ -52,8 +54,8 @@
 把整个文件夹放进你的 Skill 目录即可：
 
 ```
-~/.claude/skills/iwai-shunji-aesthetic/      # Claude Code
-~/.workbuddy/skills/iwai-shunji-aesthetic/   # WorkBuddy
+~/.claude/skills/iwai-shunji-cinematic-shot-skill/      # Claude Code
+~/.workbuddy/skills/iwai-shunji-cinematic-shot-skill/   # WorkBuddy
 ```
 
 或者直接把 `SKILL.md` 的内容贴进你的 Agent 系统提示词里，一样能用 —— 它本身就是一份完整的方法论文档。
